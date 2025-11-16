@@ -140,17 +140,17 @@ test)
   if [[ -n "$TEST_FILE" && "$STOP_AFTER" == false ]]; then
     echo "Running test file: $TEST_FILE"
     "${DOCKER_COMPOSE[@]}" run --rm --no-deps \
-      backend sh -c "/usr/app/watcher.sh && npm run test -- tests/$TEST_FILE"
+      backend sh -c "npm run test -- tests/$TEST_FILE"
     TEST_EXIT_CODE=$?
   else
     echo "Running all tests"
     if [[ "$STOP_AFTER" == true ]]; then
       "${DOCKER_COMPOSE[@]}" run --rm --no-deps backend sh -c \
-        "/usr/app/watcher.sh && npx vitest run --no-file-parallelism"
+        "npx vitest run --no-file-parallelism"
       TEST_EXIT_CODE=$?
     else
       "${DOCKER_COMPOSE[@]}" run --rm --no-deps backend sh -c \
-        "/usr/app/watcher.sh && npm run test -- --no-file-parallelism"
+        "npm run test -- --no-file-parallelism"
       TEST_EXIT_CODE=$?
     fi
   fi
