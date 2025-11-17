@@ -8,7 +8,7 @@ services:
         USERID: ${USERID}
         GROUPID: ${GROUPID}
     volumes:
-      - ${FRONTEND_FOLDER}:/frontend
+      - ${FRONTEND_FOLDER}:/usr/app
   backend:
     user: ${USERID}:${GROUPID}
     build:
@@ -21,4 +21,4 @@ services:
         DB_HOST: test-db
         NODE_ENV: test
     volumes:
-      - ${BACKEND_FOLDER}:/backend
+      - ${BACKEND_FOLDER}:/usr/app
