@@ -15,7 +15,7 @@ services:
       DB_NAME: codymatch
       DB_USER: codymatch
     networks:
-      - traefik
+#      - traefik
       - default
     depends_on:
       - db
@@ -34,6 +34,6 @@ services:
 volumes:
   db_data:
 
-networks:
-  traefik:
-    external: true
+#networks:
+#  traefik:
+#    external: true

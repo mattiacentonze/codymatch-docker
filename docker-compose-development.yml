@@ -7,6 +7,8 @@ services:
       args:
         USERID: ${USERID}
         GROUPID: ${GROUPID}
+    ports:
+      - "3000:3000"
     volumes:
       - ${FRONTEND_FOLDER}:/usr/app
   backend:
@@ -19,15 +21,16 @@ services:
         GROUPID: ${GROUPID}
     ports:
       - ${DEBUG_PORT}:9230
+      - "3001:3001"
     volumes:
       - ${BACKEND_FOLDER}:/usr/app
     environment:
       NODE_ENV: development
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.${PROJECT_NAME}.tls=true"
-      - "traefik.http.routers.${PROJECT_NAME}.rule=Host(`${URL}`)"
-      - "traefik.http.services.${PROJECT_NAME}.loadbalancer.server.port=3000"
+#    labels:
+#      - "traefik.enable=true"
+#      - "traefik.http.routers.${PROJECT_NAME}.tls=true"
+#      - "traefik.http.routers.${PROJECT_NAME}.rule=Host(`${URL}`)"
+#      - "traefik.http.services.${PROJECT_NAME}.loadbalancer.server.port=3000"
   db:
     volumes:
       - db_data:/var/lib/postgresql/data
